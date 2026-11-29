@@ -14,7 +14,7 @@ license: PolyForm-Noncommercial-1.0.0 (noncommercial use only; see LICENSE and N
 
 - 确认书名、作者。
 - 判断书籍来源：
-  - **微信读书**：调用 weread-skills（微信读书助手 skill）搜索书籍并导出划线与想法到 `notes/<书名>/划线与想法.md`，遵循 AGENTS.md 约定（每本书一个目录、中文 Markdown、单条划线/想法不附日期）。
+  - **微信读书**：调用 weread-skills（微信读书助手 skill）搜索书籍并导出划线与想法到 `notes/<书名>/划线与想法.md`，遵循 AGENTS.md 约定（每本书一个目录、中文 Markdown、单条划线/想法不附日期）。导出后在仓库根目录运行 `python3 <skill-dir>/scripts/clean_notes.py notes/<书名>`，去掉 `[插图]` 等占位符，并给结尾缺少标点的段落补上「。」。
   - **纸质书**：请用户提供自己整理的划线与想法文件（如 `notes/<书名>/划线与想法.md`）。若文件格式与下方"划线与想法标准格式"不一致（缺少头部信息、没有 `>` 引用标记），先将其整理为标准格式，再开始写作。
 - 若书在微信读书上阅读，`reflections/` 下的目录名必须与 `notes/` 下同名书一致（例如 `notes/睡眠革命：新版/` 对应 `reflections/睡眠革命：新版/`）。
 
@@ -154,3 +154,4 @@ license: PolyForm-Noncommercial-1.0.0 (noncommercial use only; see LICENSE and N
 - 每条划线单独一段 blockquote，同一章节内相邻划线以单独的 `>` 行分隔，章节最后一条划线后直接接空行；
 - 想法（点评）紧跟在对应划线之后，格式为 `> **想法**：内容`；
 - 单条划线/想法不附日期（AGENTS.md 规则）。
+- 不含 `[插图]` 等占位符，每段结尾都有标点（微信读书导出的文件用 `scripts/clean_notes.py` 自动处理）。
