@@ -17,6 +17,7 @@ import datetime
 import json
 import os
 import pathlib
+import re
 import subprocess
 import sys
 import urllib.request
@@ -64,11 +65,17 @@ def dir_name(title: str) -> str:
     return title.replace("/", "／").strip()
 
 
-def range_start(value) -> int:
+def span(value) -> tuple[int, int]:
+    """"2959-3007" -> (2959, 3007)."""
     try:
-        return int(str(value).split("-")[0])
+        start, _, end = str(value).partition("-")
+        return int(start), int(end or start)
     except ValueError:
-        return 0
+        return 0, 0
+
+
+def range_start(value) -> int:
+    return span(value)[0]
 
 
 def quote(text: str, prefix: str = "") -> list[str]:
@@ -86,7 +93,6 @@ def render(title: str, author: str, link: str | None, marks: dict, reviews: list
     items: dict = {}  # chapterUid -> [(position, kind, text)], kind 0 = highlight, 1 = idea
     for h in highlights:
         items.setdefault(h.get("chapterUid"), []).append((range_start(h.get("range")), 0, h.get("markText", "")))
-    marked = {(h.get("chapterUid"), h.get("range")) for h in highlights}
     book_reviews, ideas = [], 0
     for r in reviews:
         content = (r.get("content") or "").strip()
@@ -97,9 +103,15 @@ def render(title: str, author: str, link: str | None, marks: dict, reviews: list
         if uid not in chapters and r.get("chapterName"):
             chapters[uid] = (r.get("chapterIdx") or 0, r.get("chapterName") or "")
         if r.get("range") and r.get("abstract"):
-            pos = range_start(r["range"])
-            if (uid, r["range"]) not in marked:
+            # Put the idea right below the highlight that covers its passage (often a sentence inside a longer one).
+            start, end = span(r["range"])
+            covering = [s for h in highlights if h.get("chapterUid") == uid
+                        for s in [span(h.get("range"))] if s[0] <= start and end <= s[1]]
+            if covering:
+                pos = min(covering)[0]
+            else:
                 # An idea on a passage that was not highlighted: show the passage too.
+                pos = start
                 items.setdefault(uid, []).append((pos, 0, r["abstract"]))
             items.setdefault(uid, []).append((pos, 1, content))
         elif uid in chapters:
@@ -141,11 +153,14 @@ def import_book(entry: dict) -> pathlib.Path:
     (folder / "划线与想法.md").write_text(md, encoding="utf-8")
     cover = info.get("cover") or book.get("cover")
     if cover:
-        try:
-            with urllib.request.urlopen(cover, timeout=30) as res:
-                (folder / "cover.jpg").write_bytes(res.read())
-        except OSError as err:
-            print(f"  cover not downloaded: {err}")
+        # The API returns the t6_ size (250x360); t9_ is the 428x616 one used across this repository.
+        for url in dict.fromkeys([re.sub(r"/t\d_", "/t9_", cover), cover]):
+            try:
+                with urllib.request.urlopen(url, timeout=30) as res:
+                    (folder / "cover.jpg").write_bytes(res.read())
+                break
+            except OSError as err:
+                print(f"  cover not downloaded from {url}: {err}")
     if entry.get("markedStatus") == 1:
         (folder / "meta.json").write_text('{ "finished": true }\n', encoding="utf-8")
     print(f"《{title}》 {highlights} highlights, {ideas} ideas -> {folder}")
