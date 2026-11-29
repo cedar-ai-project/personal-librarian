@@ -9,6 +9,7 @@ on:
       - 'profile/**'
       - 'recommendations/**'
       - 'knowledge/**'
+      - 'library.config.json'
       - 'site/**'
       - '.github/workflows/deploy-site.yml'
   workflow_dispatch:
@@ -48,6 +49,12 @@ jobs:
         run: pip install fonttools brotli
 
       - run: npm ci
+      # Project sites are served under /<repo>/; a <user>.github.io repository is served from the root.
+      - name: Set the site base path
+        run: |
+          repo="${GITHUB_REPOSITORY#*/}"
+          if [[ "$repo" == *.github.io ]]; then base=/; else base="/$repo/"; fi
+          echo "SITE_BASE=$base" >> "$GITHUB_ENV"
       # Builds book data from notes/ and reflections/, re-slices the font so newly added text is covered, then bundles the site.
       - run: npm run build
 

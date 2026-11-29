@@ -60,7 +60,7 @@ flowchart TB
    npx skills add Tencent/WeChatReading -g
    ```
 
-2. Install this project's skills globally (`write-reading-reflection` turns your notes and spoken reflections into a 读书心得; `generate-reading-profile` snapshots your WeChat Reading stats and drafts your reading profile 阅读画像; `recommend-books` curates a monthly reading list 好书推荐 verified on WeChat Reading; `build-knowledge-tree` sorts your books into a knowledge tree 知识树 of domains and key ideas):
+2. Install this project's skills globally (`write-reading-reflection` turns your notes and spoken reflections into a 读书心得; `generate-reading-profile` snapshots your WeChat Reading stats and drafts your reading profile 阅读画像; `recommend-books` curates a monthly reading list 好书推荐 verified on WeChat Reading; `build-knowledge-tree` sorts your books into a knowledge tree 知识树 of domains and key ideas; `setup-my-library` replaces the original author's data with your own after you fork this repository):
 
    ```bash
    npx skills add cedar-ai-project/personal-librarian -g
@@ -81,6 +81,20 @@ flowchart TB
    npx skills update write-reading-reflection -g # or update a single skill
    ```
 
+## Build your own library
+
+This repository holds the author's own reading data. To turn it into your own library:
+
+1. Create your own copy on GitHub: click **Use this template** (recommended — your repository starts without the author's commit history) or **Fork**, then clone it.
+2. Complete [Setup](#setup) above, open your coding agent in the repository root, and say something like "把仓库换成我的读书数据" (replace the data with my own reading data). The `setup-my-library` skill will:
+   - ask for the name to show on your site, then delete the author's notes, reflections, profile, knowledge tree, and recommendations;
+   - import the highlights, ideas, and covers of every book you have notes on in WeChat Reading;
+   - put your name in the site footer and on your original writing (`library.config.json`, `LICENSE-CONTENT`, `NOTICE.md`), and point the website link in the READMEs to your GitHub Pages address;
+   - offer to generate your reading profile, knowledge tree, and first reading list.
+3. On GitHub, enable workflows on the **Actions** tab and set **Settings → Pages → Source** to **GitHub Actions**. Commit and push to `main`, and your site is deployed.
+
+Reflections need your own thoughts, so they are not generated in bulk: ask for one with `write-reading-reflection` whenever you finish a book. The code stays under the [PolyForm Noncommercial License](#license); the notes and writing you add are yours.
+
 ## Repository layout
 
 | Directory | Purpose |
@@ -90,8 +104,9 @@ flowchart TB
 | `profile/` | Reading profile: `reading-stats.json` (WeChat Reading stats snapshot) and `阅读画像.md` (AI-written profile), both produced by `generate-reading-profile` |
 | `knowledge/` | Knowledge tree (`知识树.md`): domains → subdomains → books → key ideas; produced by `build-knowledge-tree` |
 | `recommendations/` | Reading lists (好书推荐), one file per issue (e.g. `2026-11.md`), plus `shelf-status.json`; produced by `recommend-books` |
-| `skills/` | Agent skills bundled with this project (`write-reading-reflection`, `generate-reading-profile`, `recommend-books`, `build-knowledge-tree`) |
+| `skills/` | Agent skills bundled with this project (`write-reading-reflection`, `generate-reading-profile`, `recommend-books`, `build-knowledge-tree`, `setup-my-library`) |
 | `site/` | Source of the GitHub Pages website |
+| `library.config.json` | Owner of the library (`owner`, optional `ownerUrl`, `since`), shown in the site footer |
 
 ## Website
 
@@ -127,7 +142,7 @@ Your books drawn as a tree growing from its roots: each domain is a branch (the 
 
 ### How the site is built
 
-The site lives in `site/` (Vue 3 + Vite + Vuetify). It is rebuilt from `notes/`, `reflections/`, `profile/`, `recommendations/`, and `knowledge/`, and deployed by `.github/workflows/deploy-site.yml` on every push to `main` that touches them or `site/`. Each book's `cover.jpg` is shown on the bookshelf. For books that only have a reflection, an optional `reflections/<book>/meta.json` (`{ "author": "...", "link": "...", "readAt": "YYYY-MM-DD" }`) supplies the author, WeChat Reading link, and when the book was finished (for books not read on WeChat Reading; `YYYY-MM` also works). A book counts as finished (读完) when it has a reflection; to mark a book finished before writing one, add `notes/<book>/meta.json` with `{ "finished": true }`. The 阅读画像 page is built from `profile/`, the 好书推荐 page from `recommendations/`, and the 知识树 page from `knowledge/`.
+The site lives in `site/` (Vue 3 + Vite + Vuetify). It is rebuilt from `notes/`, `reflections/`, `profile/`, `recommendations/`, and `knowledge/`, and deployed by `.github/workflows/deploy-site.yml` on every push to `main` that touches them or `site/`. Each book's `cover.jpg` is shown on the bookshelf. For books that only have a reflection, an optional `reflections/<book>/meta.json` (`{ "author": "...", "link": "...", "readAt": "YYYY-MM-DD" }`) supplies the author, WeChat Reading link, and when the book was finished (for books not read on WeChat Reading; `YYYY-MM` also works). A book counts as finished (读完) when it has a reflection; to mark a book finished before writing one, add `notes/<book>/meta.json` with `{ "finished": true }`. The 阅读画像 page is built from `profile/`, the 好书推荐 page from `recommendations/`, and the 知识树 page from `knowledge/`. The footer shows the owner from `library.config.json`, and the deploy workflow serves the site under the repository's name (`/<repo>/`, or `/` for a `<user>.github.io` repository).
 
 To preview locally (Node.js 20+, Python 3 with `pip install fonttools brotli`):
 

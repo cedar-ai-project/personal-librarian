@@ -60,7 +60,7 @@ flowchart TB
    npx skills add Tencent/WeChatReading -g
    ```
 
-2. 全局安装本项目自带的 skill（`write-reading-reflection` 可根据划线与想法和口述感悟自动生成读书心得；`generate-reading-profile` 可拉取微信读书阅读统计快照并起草阅读画像；`recommend-books` 可精选并经微信读书核实，生成一期好书推荐书单；`build-knowledge-tree` 可把读过的书按领域和知识点整理成知识树）：
+2. 全局安装本项目自带的 skill（`write-reading-reflection` 可根据划线与想法和口述感悟自动生成读书心得；`generate-reading-profile` 可拉取微信读书阅读统计快照并起草阅读画像；`recommend-books` 可精选并经微信读书核实，生成一期好书推荐书单；`build-knowledge-tree` 可把读过的书按领域和知识点整理成知识树；`setup-my-library` 可在你 fork 本仓库后，把原作者的数据一键替换为你自己的）：
 
    ```bash
    npx skills add cedar-ai-project/personal-librarian -g
@@ -81,6 +81,20 @@ flowchart TB
    npx skills update write-reading-reflection -g # 或只更新指定 skill
    ```
 
+## 打造你自己的图书馆
+
+本仓库存放的是作者本人的读书数据。想把它变成你自己的图书馆：
+
+1. 在 GitHub 上创建自己的副本：点击 **Use this template**（推荐，新仓库不带作者的提交历史）或 **Fork**，然后克隆到本地。
+2. 完成上方的[配置方法](#配置方法)，在仓库根目录打开 AI 编码 agent，说一句"把仓库换成我的读书数据"。`setup-my-library` skill 会：
+   - 询问网站上显示的署名，然后删除作者的笔记、读书心得、阅读画像、知识树和好书推荐；
+   - 从微信读书导入你所有有笔记的书的划线、想法和封面；
+   - 把网站页脚和原创内容的署名改成你（`library.config.json`、`LICENSE-CONTENT`、`NOTICE.md`），并把 README 中的网站链接改为你的 GitHub Pages 地址；
+   - 询问是否接着生成你的阅读画像、知识树和第一期好书推荐。
+3. 在 GitHub 上打开 **Actions** 页面启用 workflows，并在 **Settings → Pages** 中把 **Source** 设为 **GitHub Actions**。提交并推送到 `main` 后，网站就会自动部署。
+
+读书心得需要你本人的感悟，因此不会批量生成：每读完一本书，调用 `write-reading-reflection` 写一篇即可。代码仍适用 [PolyForm Noncommercial 许可](#许可证)；你添加的笔记和原创文字归你本人所有。
+
 ## 仓库结构
 
 | 目录 | 用途 |
@@ -90,8 +104,9 @@ flowchart TB
 | `profile/` | 阅读画像：`reading-stats.json`（微信读书统计快照）和 `阅读画像.md`（AI 撰写的画像），均由 `generate-reading-profile` 生成 |
 | `knowledge/` | 知识树（`知识树.md`）：领域 → 子领域 → 书 → 知识点；由 `build-knowledge-tree` 生成 |
 | `recommendations/` | 好书推荐书单，每期一个文件（如 `2026-11.md`），以及 `shelf-status.json`；由 `recommend-books` 生成 |
-| `skills/` | 本项目自带的 agent skill（`write-reading-reflection`、`generate-reading-profile`、`recommend-books`、`build-knowledge-tree`） |
+| `skills/` | 本项目自带的 agent skill（`write-reading-reflection`、`generate-reading-profile`、`recommend-books`、`build-knowledge-tree`、`setup-my-library`） |
 | `site/` | GitHub Pages 网站源码 |
+| `library.config.json` | 图书馆主人的信息（`owner`、可选的 `ownerUrl`、`since`），显示在网站页脚 |
 
 ## 在线浏览
 
@@ -127,7 +142,7 @@ AI 撰写的阅读人格、关键词、核心关注主题、逐年的思想变�
 
 ### 网站的构建方式
 
-网站源码位于 `site/`（Vue 3 + Vite + Vuetify）。每次向 `main` 推送 `notes/`、`reflections/`、`profile/`、`recommendations/`、`knowledge/` 或 `site/` 的改动时，`.github/workflows/deploy-site.yml` 会重新构建并部署网站。书架会展示每本书的 `cover.jpg`。对于只有读书心得的书，可以在 `reflections/<书名>/meta.json`（`{ "author": "...", "link": "...", "readAt": "YYYY-MM-DD" }`）中补充作者、微信读书链接，以及读完日期（用于不在微信读书上读的书，也可以只写到 `YYYY-MM`）。有读书心得的书会显示为「读完」；若想在写心得之前就标记为读完，可以添加 `notes/<书名>/meta.json`，内容为 `{ "finished": true }`。「阅读画像」页面由 `profile/` 生成，「好书推荐」页面由 `recommendations/` 生成，「知识树」页面由 `knowledge/` 生成。
+网站源码位于 `site/`（Vue 3 + Vite + Vuetify）。每次向 `main` 推送 `notes/`、`reflections/`、`profile/`、`recommendations/`、`knowledge/` 或 `site/` 的改动时，`.github/workflows/deploy-site.yml` 会重新构建并部署网站。书架会展示每本书的 `cover.jpg`。对于只有读书心得的书，可以在 `reflections/<书名>/meta.json`（`{ "author": "...", "link": "...", "readAt": "YYYY-MM-DD" }`）中补充作者、微信读书链接，以及读完日期（用于不在微信读书上读的书，也可以只写到 `YYYY-MM`）。有读书心得的书会显示为「读完」；若想在写心得之前就标记为读完，可以添加 `notes/<书名>/meta.json`，内容为 `{ "finished": true }`。「阅读画像」页面由 `profile/` 生成，「好书推荐」页面由 `recommendations/` 生成，「知识树」页面由 `knowledge/` 生成。页脚显示 `library.config.json` 中的主人信息；部署 workflow 会按仓库名决定网站路径（`/<仓库名>/`，`<用户名>.github.io` 仓库则为 `/`）。
 
 本地预览（需要 Node.js 20+，以及安装了 `pip install fonttools brotli` 的 Python 3）：
 

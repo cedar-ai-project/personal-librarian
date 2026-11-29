@@ -6,7 +6,8 @@ import { fileURLToPath, URL } from 'node:url'
 // https://vitejs.dev/config/
 export default defineConfig({
   // Served as a GitHub Pages project site: https://cedar-ai-project.github.io/personal-librarian/
-  base: '/personal-librarian/',
+  // The deploy workflow sets SITE_BASE from the repository name, so forks under another name work too.
+  base: process.env.SITE_BASE || '/personal-librarian/',
   plugins: [
     Vue({
       template: { transformAssetUrls },

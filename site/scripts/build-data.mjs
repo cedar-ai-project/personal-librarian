@@ -5,6 +5,7 @@
 //   src/generated/profile.json      reading stats + parsed persona from ../profile (bundled, used by 阅读画像)
 //   src/generated/recommendations.json  parsed issues from ../recommendations (bundled, used by 好书推荐)
 //   src/generated/knowledge.json   parsed knowledge tree from ../knowledge (bundled, used by 知识树)
+//   src/generated/library.json     owner of the library from ../library.config.json (bundled, used by the footer)
 // Run automatically by `npm run dev` / `npm run build`.
 
 import { createHash } from 'node:crypto'
@@ -27,6 +28,8 @@ const RECOMMENDATIONS_DIR = path.join(ROOT, 'recommendations')
 const OUT_RECOMMENDATIONS = path.join(SITE, 'src', 'generated', 'recommendations.json')
 const KNOWLEDGE_FILE = path.join(ROOT, 'knowledge', '知识树.md')
 const OUT_KNOWLEDGE = path.join(SITE, 'src', 'generated', 'knowledge.json')
+const LIBRARY_CONFIG = path.join(ROOT, 'library.config.json')
+const OUT_LIBRARY = path.join(SITE, 'src', 'generated', 'library.json')
 
 const NOTES_FILE = '划线与想法.md'
 const REFLECTION_FILE = '读书心得.md'
@@ -272,6 +275,12 @@ function buildKnowledge(books, tocs) {
   fs.writeFileSync(OUT_KNOWLEDGE, JSON.stringify({ updated, domains }, null, 2) + '\n')
 }
 
+// library.config.json is rewritten by skills/setup-my-library when someone forks the repository.
+function buildLibrary() {
+  const { owner = null, ownerUrl = null, since = new Date().getFullYear() } = readJson(LIBRARY_CONFIG)
+  fs.writeFileSync(OUT_LIBRARY, JSON.stringify({ owner, ownerUrl, since }, null, 2) + '\n')
+}
+
 function formatDate(seconds) {
   // Dates are shown in China time, like WeChat Reading.
   return new Date((seconds + 8 * 3600) * 1000).toISOString().slice(0, 10)
@@ -283,6 +292,7 @@ function main() {
   fs.mkdirSync(OUT_DATA, { recursive: true })
   fs.mkdirSync(OUT_COVERS, { recursive: true })
   fs.mkdirSync(path.dirname(OUT_LIST), { recursive: true })
+  buildLibrary()
   const stats = buildProfile()
 
   const tocs = {}
