@@ -106,6 +106,7 @@ flowchart TB
 | `recommendations/` | 好书推荐书单，每期一个文件（如 `2026-11.md`），以及 `shelf-status.json`；由 `recommend-books` 生成 |
 | `skills/` | 本项目自带的 agent skill（`write-reading-reflection`、`generate-reading-profile`、`recommend-books`、`build-knowledge-tree`、`setup-my-library`） |
 | `site/` | GitHub Pages 网站源码 |
+| `blogs/` | 介绍本项目的博客文章，每篇一个目录，包含配图以及知乎、微信公众号版本 |
 | `library.config.json` | 图书馆主人的信息（`owner`、可选的 `ownerUrl`、`since`），显示在网站页脚 |
 
 ## 在线浏览

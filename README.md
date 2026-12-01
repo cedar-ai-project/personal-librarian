@@ -106,6 +106,7 @@ Reflections need your own thoughts, so they are not generated in bulk: ask for o
 | `recommendations/` | Reading lists (好书推荐), one file per issue (e.g. `2026-11.md`), plus `shelf-status.json`; produced by `recommend-books` |
 | `skills/` | Agent skills bundled with this project (`write-reading-reflection`, `generate-reading-profile`, `recommend-books`, `build-knowledge-tree`, `setup-my-library`) |
 | `site/` | Source of the GitHub Pages website |
+| `blogs/` | Blog posts about this project, one directory per post with its images and Zhihu / WeChat versions |
 | `library.config.json` | Owner of the library (`owner`, optional `ownerUrl`, `since`), shown in the site footer |
 
 ## Website

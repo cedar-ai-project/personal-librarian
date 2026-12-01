@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="520" viewBox="0 0 1060 520">
+  <defs>
+    
+    <marker id="arrow-black" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 L3,5z" fill="#000000"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 L3,5z" fill="#cc0000"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 L3,5z" fill="#0066cc"/></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 L3,5z" fill="#006600"/></marker>
+    <marker id="arrow-darkred" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 L3,5z" fill="#660000"/></marker>
+    
+    <linearGradient id="g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dae8fc"/><stop offset="1" stop-color="#7ea6e0"/></linearGradient>
+    <linearGradient id="g-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8cecc"/><stop offset="1" stop-color="#ea6b66"/></linearGradient>
+    <linearGradient id="g-yellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2cc"/><stop offset="1" stop-color="#ffd966"/></linearGradient>
+    <linearGradient id="g-green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d5e8d4"/><stop offset="1" stop-color="#97d077"/></linearGradient>
+    <linearGradient id="g-orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcd28"/><stop offset="1" stop-color="#ffa500"/></linearGradient>
+    <linearGradient id="g-gray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f5f5"/><stop offset="1" stop-color="#b3b3b3"/></linearGradient>
+  </defs>
+  <style>
+    text { font-family: "Comic Sans MS", "Comic Sans", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", cursive; font-size: 12px; fill: #000000; dominant-baseline: central; }
+    .c { text-anchor: middle; }
+    .w { fill: #ffffff; }
+    .b { font-weight: bold; }
+    .hl { fill: #cc0000; }
+    .panel-title { font-size: 16px; text-anchor: middle; }
+    .sys-title { font-size: 20px; font-weight: bold; font-style: italic; text-anchor: middle; }
+    rect, path, polygon, circle { stroke-width: 1; }
+    /* key function / op / module: dark red, white text */
+    .n-key { fill: #a20025; stroke: #6f0000; }
+    /* output-path function: strong blue, white text */
+    .n-out { fill: #1ba1e2; stroke: #006eaf; }
+    /* big model bar (LLM / decoder / DiT): violet, white text */
+    .n-model { fill: #6a00ff; stroke: #3700cc; }
+    /* framework / system container node: purple-gray, white text */
+    .n-sys { fill: #76608a; stroke: #432d57; }
+    /* pastel pairs */
+    .n-blue { fill: #dae8fc; stroke: #6c8ebf; }
+    .n-green { fill: #d5e8d4; stroke: #82b366; }
+    .n-yellow { fill: #fff2cc; stroke: #d6b656; }
+    .n-orange { fill: #ffe6cc; stroke: #d79b00; }
+    .n-red { fill: #f8cecc; stroke: #b85450; }
+    .n-purple { fill: #e1d5e7; stroke: #9673a6; }
+    .n-cyan { fill: #b1ddf0; stroke: #10739e; }
+    .n-salmon { fill: #fad9d5; stroke: #ae4132; }
+    .n-cream { fill: #f9f7ed; stroke: #36393d; }
+    /* containers */
+    .box-outer { fill: #eeeeee; stroke: #36393d; }
+    .box-inner { fill: #f5f5f5; stroke: #666666; }
+    .box-dashed { fill: none; stroke: #666666; stroke-dasharray: 3 3; }
+    .panel { fill: #f5f5f5; stroke: #666666; stroke-dasharray: 3 3; }
+    /* edges: 1px orthogonal polylines */
+    .e { fill: none; stroke: #000000; marker-end: url(#arrow-black); }
+    .e-req { fill: none; stroke: #cc0000; marker-end: url(#arrow-red); }
+    .e-resp { fill: none; stroke: #0066cc; marker-end: url(#arrow-blue); }
+    .e-alt1 { fill: none; stroke: #006600; marker-end: url(#arrow-green); }
+    .e-alt2 { fill: none; stroke: #660000; marker-end: url(#arrow-darkred); }
+    .block-arrow { fill: #a20025; stroke: #6f0000; }
+    .step-arrow { fill: #ffffff; stroke: #000000; }
+  </style>
+  <rect width="1060" height="520" fill="#ffffff"/>
+
+  <!-- inputs -->
+  <rect x="30" y="80" width="140" height="40" fill="url(#g-red)" stroke="#b85450"/>
+  <text x="100" y="100" class="c">微信读书</text>
+  <rect x="30" y="160" width="140" height="40" class="n-purple"/>
+  <text x="100" y="180" class="c">我</text>
+
+  <!-- agent -->
+  <rect x="250" y="30" width="320" height="410" class="box-outer"/>
+  <text x="266" y="46" class="b">Claude Code（Agent）</text>
+  <rect x="290" y="80" width="240" height="40" class="n-sys"/>
+  <text x="410" y="100" class="c w">weread-skills</text>
+  <rect x="290" y="160" width="240" height="40" class="n-key"/>
+  <text x="410" y="180" class="c w">write-reading-reflection</text>
+  <rect x="290" y="230" width="240" height="40" class="n-key"/>
+  <text x="410" y="250" class="c w">build-knowledge-tree</text>
+  <rect x="290" y="300" width="240" height="40" class="n-key"/>
+  <text x="410" y="320" class="c w">generate-reading-profile</text>
+  <rect x="290" y="370" width="240" height="40" class="n-key"/>
+  <text x="410" y="390" class="c w">recommend-books</text>
+
+  <!-- repository -->
+  <rect x="610" y="30" width="200" height="410" class="box-outer"/>
+  <text x="626" y="46" class="b">GitHub 仓库</text>
+  <rect x="630" y="80" width="160" height="40" rx="6" class="n-cream"/>
+  <text x="710" y="100" class="c">notes/</text>
+  <rect x="630" y="160" width="160" height="40" rx="6" class="n-cream"/>
+  <text x="710" y="180" class="c">reflections/</text>
+  <rect x="630" y="230" width="160" height="40" rx="6" class="n-cream"/>
+  <text x="710" y="250" class="c">knowledge/</text>
+  <rect x="630" y="300" width="160" height="40" rx="6" class="n-cream"/>
+  <text x="710" y="320" class="c">profile/</text>
+  <rect x="630" y="370" width="160" height="40" rx="6" class="n-cream"/>
+  <text x="710" y="390" class="c">recommendations/</text>
+
+  <!-- website -->
+  <rect x="850" y="30" width="180" height="410" class="n-blue"/>
+  <text x="866" y="46" class="b">GitHub Pages</text>
+  <rect x="870" y="80" width="140" height="120" class="n-out"/>
+  <text x="940" y="140" class="c w">书架</text>
+  <rect x="870" y="230" width="140" height="40" class="n-out"/>
+  <text x="940" y="250" class="c w">知识树</text>
+  <rect x="870" y="300" width="140" height="40" class="n-out"/>
+  <text x="940" y="320" class="c w">阅读画像</text>
+  <rect x="870" y="370" width="140" height="40" class="n-out"/>
+  <text x="940" y="390" class="c w">好书推荐</text>
+
+  <!-- request path: red -->
+  <path d="M170 100 H290" class="e-req"/>
+  <text x="210" y="88" class="c">API</text>
+  <path d="M170 180 H290" class="e-req"/>
+  <text x="210" y="168" class="c">口述感悟</text>
+
+  <!-- agent writes files: black -->
+  <path d="M530 100 H630" class="e"/>
+  <path d="M530 180 H630" class="e"/>
+  <path d="M530 250 H630" class="e"/>
+  <path d="M530 320 H630" class="e"/>
+  <path d="M530 390 H630" class="e"/>
+
+  <!-- output path: blue -->
+  <path d="M790 100 H870" class="e-resp"/>
+  <path d="M790 180 H870" class="e-resp"/>
+  <path d="M790 250 H870" class="e-resp"/>
+  <path d="M790 320 H870" class="e-resp"/>
+  <path d="M790 390 H870" class="e-resp"/>
+  <text x="830" y="88" class="c">部署</text>
+
+  <!-- loop back to reading -->
+  <path d="M940 410 V490 H100 V200" class="e-resp"/>
+  <text x="520" y="478" class="c">挑选下一本书，继续阅读</text>
+</svg>
