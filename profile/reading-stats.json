@@ -1,12 +1,12 @@
 {
-  "snapshotDate": "2026-11-24",
+  "snapshotDate": "2026-12-22",
   "registTime": 1544883048,
   "overview": {
-    "totalReadTime": 443314,
-    "readDays": 203,
+    "totalReadTime": 473839,
+    "readDays": 218,
     "readCount": 35,
-    "finishCount": 26,
-    "noteCount": 4107
+    "finishCount": 27,
+    "noteCount": 4468
   },
   "yearly": [
     {
@@ -23,14 +23,14 @@
     },
     {
       "year": 2026,
-      "readTime": 31169
+      "readTime": 61694
     }
   ],
   "categories": [
     {
       "title": "经济理财",
       "parent": "经济理财",
-      "readTime": 128491,
+      "readTime": 160100,
       "count": 7
     },
     {
@@ -78,7 +78,7 @@
   ],
   "preferCategoryWord": "偏好阅读经济理财",
   "hourly": [
-    45634,
+    47180,
     7417,
     2926,
     0,
@@ -87,21 +87,21 @@
     0,
     6,
     921,
-    21037,
-    57385,
+    25445,
+    60478,
     67092,
     24399,
     19367,
-    26758,
-    30930,
-    25090,
+    27996,
+    35340,
+    25529,
     17319,
-    9307,
-    10410,
-    4823,
-    3738,
-    6083,
-    61870
+    12584,
+    14225,
+    5020,
+    7369,
+    6636,
+    65298
   ],
   "preferTimeWord": "偏好白天阅读",
   "topBooks": [
@@ -135,6 +135,11 @@
       ]
     },
     {
+      "title": "以日为鉴：衰退时代生存指南（微信读书特别版）",
+      "readTime": 33659,
+      "tags": []
+    },
+    {
       "title": "悉达多",
       "readTime": 25167,
       "tags": []
@@ -152,11 +157,6 @@
     {
       "title": "投资第1课",
       "readTime": 21952,
-      "tags": []
-    },
-    {
-      "title": "小王子（中英文对照版）",
-      "readTime": 19617,
       "tags": []
     }
   ],
@@ -178,6 +178,12 @@
       "finishedAt": null,
       "lastReadAt": 1792672504,
       "finished": false
+    },
+    "以日为鉴：衰退时代生存指南（微信读书特别版）": {
+      "startedAt": 1795170541,
+      "finishedAt": 1797871090,
+      "lastReadAt": 1797871066,
+      "finished": true
     },
     "内向者优势": {
       "startedAt": 1707743243,
