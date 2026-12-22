@@ -116,6 +116,7 @@ license: PolyForm-Noncommercial-1.0.0 (noncommercial use only; see LICENSE and N
 
 - 封面图：若 `reflections/<书名>/cover.jpg` 存在则保留 `<img>` 行；封面图由用户从豆瓣读书等网站下载提供，生成时若缺失则省略该行并提醒用户补充。
 - 连续多条引用之间用单独的 `>` 行分隔（避免 markdownlint MD028）。
+- 加粗的内容不要以标点开头或结尾：引号、括号等标点放在 `**` 外面，写作 `“**概念**”`、`**SAVERS**（拯救者）`，而不是 `**“概念”**的`。否则 `**` 紧挨着正文时，网站无法解析加粗。
 - 「二、内容分享」小节数量视书籍内容而定，一般 3-7 节；也可采用 `**Insight N：小标题**` 的加粗提纲式分节（参考《新收入》《纳瓦尔宝典》的心得）。
 - 文末必须附上生成声明：`---` 分隔线后跟一行引用，注明本文由 Claude Code 调用本 skill 自动生成，skill 名称链接到 GitHub 仓库中该 skill 的位置（https://github.com/cedar-ai-project/personal-librarian/tree/main/skills/write-reading-reflection）。
 
