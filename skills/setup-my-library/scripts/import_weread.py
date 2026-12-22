@@ -161,7 +161,7 @@ def import_book(entry: dict) -> pathlib.Path:
                 break
             except OSError as err:
                 print(f"  cover not downloaded from {url}: {err}")
-    if entry.get("markedStatus") == 1:
+    if entry.get("markedStatus") == 4:  # 4 = 读完 on WeChat Reading
         (folder / "meta.json").write_text('{ "finished": true }\n', encoding="utf-8")
     print(f"《{title}》 {highlights} highlights, {ideas} ideas -> {folder}")
     return folder
