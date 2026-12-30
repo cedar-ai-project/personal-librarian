@@ -93,7 +93,7 @@ This repository holds the author's own reading data. To turn it into your own li
    - offer to generate your reading profile, knowledge tree, and first reading list.
 3. On GitHub, enable workflows on the **Actions** tab and set **Settings → Pages → Source** to **GitHub Actions**. Commit and push to `main`, and your site is deployed.
 
-Reflections need your own thoughts, so they are not generated in bulk: ask for one with `write-reading-reflection` whenever you finish a book. The code stays under the [PolyForm Noncommercial License](#license); the notes and writing you add are yours.
+Reflections need your own thoughts, so they are not generated in bulk: ask for one with `write-reading-reflection` whenever you finish a book. The code stays under the [GPL-3.0](#license); the notes and writing you add are yours.
 
 ## Repository layout
 
@@ -155,13 +155,11 @@ npm run build && npm run preview   # or `npm run font` once, then `npm run dev`
 
 ## License
 
-This project is **not** licensed for commercial use.
-
-- **Code** (`site/`, `skills/`, and other software): [PolyForm Noncommercial License 1.0.0](LICENSE) — free for personal, study, and other noncommercial use; any commercial use requires the author's written permission.
+- **Code** (`site/`, `skills/`, and other software): [GPL-3.0](LICENSE).
 - **Original writing** (reading reflections, reading profile, knowledge tree, recommendations, and the author's own ideas in the notes): [CC BY-NC-ND 4.0](LICENSE-CONTENT) — share with attribution, no commercial use, no derivatives.
 - **Book excerpts and covers** are not licensed: their copyright belongs to the original authors, translators, and publishers.
 
-See [NOTICE.md](NOTICE.md) for exactly which files fall under which terms. Earlier versions released under the Apache License 2.0 remain under Apache 2.0.
+See [NOTICE.md](NOTICE.md) for exactly which files fall under which terms. Earlier versions released under the Apache License 2.0 or the PolyForm Noncommercial License 1.0.0 remain under those terms.
 
 ## Star History
 

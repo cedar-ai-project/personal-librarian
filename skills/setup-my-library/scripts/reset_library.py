@@ -8,7 +8,7 @@ It refuses to run in the upstream repository (cedar-ai-project/personal-libraria
 - deletes the previous owner's reading data: notes/, reflections/, profile/, knowledge/, recommendations/;
 - writes library.config.json with the new owner (shown in the website footer);
 - puts the new owner's name on the original writing and reading data in LICENSE-CONTENT and NOTICE.md,
-  while the software keeps its Required Notice (PolyForm Noncommercial requires it to stay);
+  while the software keeps the original author's copyright notice (the GPL requires it to stay);
 - points the website link in README.md and README.zh-CN.md at the fork's GitHub Pages address.
 """
 

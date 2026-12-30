@@ -1,7 +1,7 @@
 ---
 name: setup-my-library
 description: 新用户 fork（或用模板创建）personal-librarian 仓库后，一键把原作者的读书数据替换为自己的：清空原有笔记、心得、画像、知识树和书单，从微信读书批量导入自己所有书的划线与想法和封面，改好网站署名与链接，并可接着生成阅读画像、知识树和第一期书单。当用户说"把仓库换成我的读书数据、初始化我的图书馆、fork 后导入我的微信读书笔记"时使用。只在 fork 中运行，不会改动上游仓库。
-license: PolyForm-Noncommercial-1.0.0 (noncommercial use only; see LICENSE and NOTICE.md in https://github.com/cedar-ai-project/personal-librarian)
+license: GPL-3.0-only
 ---
 
 # 初始化我的图书馆
@@ -38,7 +38,7 @@ python3 <本 skill 目录>/scripts/reset_library.py --owner "<署名>" --github 
 python3 <本 skill 目录>/scripts/reset_library.py --owner "<署名>" --github <用户名>
 ```
 
-脚本拒绝在上游仓库或有未提交改动时运行，遇到这些提示不要绕过。`LICENSE` 中的 `Required Notice` 是本项目代码的版权声明，PolyForm Noncommercial 许可要求保留，不要修改或删除。
+脚本拒绝在上游仓库或有未提交改动时运行，遇到这些提示不要绕过。`NOTICE.md` 中软件部分的版权声明属于原作者，GPL-3.0 要求保留，不要修改或删除。
 
 ### 第四步：导入微信读书笔记
 
@@ -71,7 +71,7 @@ python3 <本 skill 目录>/scripts/import_weread.py
    - **Actions** 页面：点击启用 workflows。
    - **Settings → Pages**：Source 选择 **GitHub Actions**。
 3. 用 `git status` 列出改动，由用户决定是否提交并推送；推送到 `main` 后网站会自动部署到 README 中的新地址。
-4. 提醒用户：仓库代码使用 PolyForm Noncommercial 许可，只能非商业使用；用户自己的笔记、心得等原创内容版权归用户本人。
+4. 提醒用户：仓库代码使用 GPL-3.0 许可，分发修改后的代码时须同样以 GPL-3.0 开源；用户自己的笔记、心得等原创内容版权归用户本人。
 
 ## 注意事项
 
